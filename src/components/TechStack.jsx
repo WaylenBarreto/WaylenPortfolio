@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import './TechStack.css';
 
-const categories = ['All', 'Languages', 'Frontend', 'Backend & DB', 'IoT & Hardware'];
+const categories = ['All', 'Languages', 'Frontend', 'Backend & DB', 'AI & ML', 'IoT & Hardware'];
 
 const techItems = [
     // Languages
@@ -192,6 +192,90 @@ const techItems = [
                 <line x1="17.5" y1="6.5" x2="14" y2="10" />
                 <line x1="6.5" y1="17.5" x2="10" y2="14" />
                 <line x1="17.5" y1="17.5" x2="14" y2="14" />
+            </svg>
+        )
+    },
+
+    // AI & ML
+    {
+        name: 'Generative AI',
+        category: 'AI & ML',
+        color: '#FF3366',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#FF3366" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+        )
+    },
+    {
+        name: 'LLMs',
+        category: 'AI & ML',
+        color: '#00C853',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#00C853" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z" />
+                <circle cx="12" cy="12" r="3" fill="#00C853" />
+            </svg>
+        )
+    },
+    {
+        name: 'Prompt Engineering',
+        category: 'AI & ML',
+        color: '#7C4DFF',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#7C4DFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <line x1="9" y1="10" x2="15" y2="10"></line>
+                <line x1="12" y1="7" x2="12" y2="13"></line>
+            </svg>
+        )
+    },
+    {
+        name: 'YOLO',
+        category: 'AI & ML',
+        color: '#FF9800',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#FF9800" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        )
+    },
+    {
+        name: 'RAG',
+        category: 'AI & ML',
+        color: '#00BCD4',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#00BCD4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+        )
+    },
+    {
+        name: 'Automation',
+        category: 'AI & ML',
+        color: '#2196F3',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#2196F3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+        )
+    },
+    {
+        name: 'AI Agents',
+        category: 'AI & ML',
+        color: '#9C27B0',
+        svg: (
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#9C27B0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                <circle cx="12" cy="5" r="2"></circle>
+                <path d="M12 7v4"></path>
+                <line x1="8" y1="16" x2="8" y2="16"></line>
+                <line x1="16" y1="16" x2="16" y2="16"></line>
             </svg>
         )
     },

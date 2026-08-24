@@ -36,7 +36,7 @@ const About = () => {
                             I thrive in high-pressure environments, whether that means architecting a rapid MERN stack solution at a hackathon or articulating arguments on a debate stage. My approach combines logic, user-centric design, and relentless execution to create applications that truly matter.
                         </p>
                         <p>
-                            When I'm not coding projects like Trustbus or Resolve360, I'm analyzing the next big shift in tech paradigms or refining my public speaking capabilities. With my core motto being <strong>"Never give up"</strong>, I consistently push through challenges to deliver excellence.
+                            When I'm not coding projects like Trustbus, CLEOBOT, or Inflow, I'm analyzing the next big shift in tech paradigms or refining my public speaking capabilities. With my core motto being <strong>"Never give up"</strong>, I consistently push through challenges to deliver excellence.
                         </p>
                     </motion.div>
 

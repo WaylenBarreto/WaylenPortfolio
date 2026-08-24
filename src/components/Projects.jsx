@@ -13,11 +13,18 @@ const projectsList = [
         links: { github: 'https://github.com/WaylenBarreto/Trust-Bus' }
     },
     {
+        title: 'CLEOBOT',
+        subtitle: 'THE LAST-MINUTE AI SAVIOUR',
+        description: 'An AI-powered assistant designed to help students quickly find, understand and act on the information they need when time matters most.',
+        tech: ['GENERATIVE AI', 'REACT', 'NODE.JS', 'LLM'],
+        links: { github: 'https://github.com/WaylenBarreto/CLEOBOT--The-Last-Minute-Saviour', live: 'https://cleobot-the-last-minute-saviour.vercel.app' }
+    },
+    {
         title: 'Inflow',
         subtitle: 'Unified Freelance Payment Dashboard',
         description: 'A comprehensive platform for freelancers to streamline client payments. Features automated payment links sent via SMS and email, ensuring smooth transactions for both parties.',
         tech: ['Flutter', 'Firebase', 'TypeScript', 'Node.js', 'Express'],
-        links: { github: 'https://github.com/WaylenBarreto/inflow-dashboard' }
+        links: { github: 'https://github.com/WaylenBarreto/inflow-dashboard', live: 'https://inflow-dashboard.vercel.app/' }
     },
     {
         title: 'Meeting Architect',
@@ -60,12 +67,16 @@ const Projects = () => {
                                 <div className="project-header-top">
                                     <span className="project-number">0{idx + 1}</span>
                                     <div className="project-links">
-                                        <a href={project.links.github} className="project-link" aria-label="GitHub Repository">
-                                            <Github size={20} />
-                                        </a>
-                                        <a href="#" className="project-link" aria-label="Live Demo">
-                                            <ExternalLink size={20} />
-                                        </a>
+                                        {project.links.github && (
+                                            <a href={project.links.github} className="project-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository">
+                                                <Github size={20} />
+                                            </a>
+                                        )}
+                                        {project.links.live && (
+                                            <a href={project.links.live} className="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live Demo">
+                                                <ExternalLink size={20} />
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
 
