@@ -115,7 +115,7 @@
 @media (max-width: 768px) {
     .navbar,
     .navbar.scrolled {
-        padding: 1rem 1rem;
+        padding: 1.25rem 1.25rem;
     }
 
     .nav-container {
@@ -123,7 +123,7 @@
     }
 
     .nav-logo {
-        font-size: 2.5rem;
+        font-size: 3rem;
     }
 
     .desktop-only {
@@ -131,6 +131,10 @@
     }
 
     .mobile-toggle {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
     }
 }

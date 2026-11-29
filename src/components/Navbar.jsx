@@ -48,7 +48,7 @@ const Navbar = () => {
           className="mobile-toggle"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {mobileMenuOpen ? <X size={36} /> : <Menu size={36} />}
         </button>
       </div>
 
