@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import './Footer.css';
 
 const Footer = () => {
@@ -35,23 +35,13 @@ const Footer = () => {
                             </div>
                         </a>
 
-                        <a href="https://wa.me/919359611406" target="_blank" rel="noreferrer" className="contact-card">
-                            <div className="contact-icon bg-blue">
-                                <Phone size={24} />
-                            </div>
-                            <div className="contact-info">
-                                <h3>WhatsApp</h3>
-                                <p>+91 9359611406</p>
-                            </div>
-                        </a>
-
                         <a href="https://github.com/WaylenBarreto" target="_blank" rel="noreferrer" className="contact-card">
                             <div className="contact-icon bg-dark">
                                 <Github size={24} />
                             </div>
                             <div className="contact-info">
                                 <h3>GitHub</h3>
-                                <p>Projects & Code</p>
+                                <p>Projects &amp; Code</p>
                             </div>
                         </a>
 

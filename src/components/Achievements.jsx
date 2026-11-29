@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Award, Trophy, Star } from 'lucide-react';
+import CountUp from './CountUp';
 import './Achievements.css';
 
 const achievementsData = [
-    // Hackathons (1 to 4)
+    // Hackathons (1 to 5)
     {
         icon: <Trophy size={40} />,
         title: "1st Place - Technix Hackathon",
@@ -37,6 +38,14 @@ const achievementsData = [
         category: "Hackathon",
         place: 2,
         description: "Recognized for excellence in full-stack development and problem-solving at the YBIT Hackathon."
+    },
+    {
+        icon: <Trophy size={40} />,
+        title: "1st Place - HackIndia Spark 8",
+        location: "Chennai 2026",
+        category: "Hackathon",
+        place: 1,
+        description: "Secured first place at HackIndia Spark 8 2026 in Chennai."
     },
     // Ideathons (5 to 9)
     {
@@ -146,9 +155,9 @@ const Achievements = () => {
                     transition={{ duration: 0.6 }}
                 >
                     <div className="achievement-stats">
-                        <span className="stat-item">4x Hackathon Winner</span>
+                        <span className="stat-item"><CountUp to={5} duration={1.4} />x Hackathon Winner</span>
                         <span className="stat-divider">|</span>
-                        <span className="stat-item">5x Ideathon Winner</span>
+                        <span className="stat-item"><CountUp to={5} duration={1.4} />x Ideathon Winner</span>
                     </div>
                     <h2 className="section-title">Podium <span className="text-accent">Finishes</span></h2>
                     <p className="section-subtitle">A track record of high-stakes victories in Hackathons, Ideathons, and Pitching competitions.</p>

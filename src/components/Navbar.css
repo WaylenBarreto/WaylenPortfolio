@@ -5,9 +5,9 @@
     width: 100%;
     padding: 2rem 5%;
     z-index: 1000;
-    background: transparent;
+    background: rgba(7, 7, 7, 0.9);
     transition: all 0.3s ease;
-    backdrop-filter: blur(0px);
+    backdrop-filter: blur(10px);
 }
 
 .navbar.scrolled {
@@ -19,13 +19,16 @@
 
 .nav-container {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     max-width: 1400px;
     margin: 0 auto;
+    position: relative;
 }
 
 .nav-logo {
+    position: absolute;
+    left: 0;
     font-family: var(--font-primary);
     font-size: 2rem;
     font-weight: 900;
@@ -37,6 +40,7 @@
     display: flex;
     gap: 2.5rem;
     align-items: center;
+    justify-content: center;
 }
 
 .nav-item {
@@ -72,6 +76,8 @@
 
 .mobile-toggle {
     display: none;
+    position: absolute;
+    right: 0;
     background: transparent;
     border: none;
     color: var(--text-main);
@@ -107,6 +113,19 @@
 }
 
 @media (max-width: 768px) {
+    .navbar,
+    .navbar.scrolled {
+        padding: 1rem 1rem;
+    }
+
+    .nav-container {
+        width: 100%;
+    }
+
+    .nav-logo {
+        font-size: 2.5rem;
+    }
+
     .desktop-only {
         display: none;
     }

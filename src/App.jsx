@@ -12,7 +12,6 @@ import './index.css';
 function App() {
   return (
     <div className="app-container">
-      <div className="geo-bg"></div>
       <Navbar />
       <Hero />
       <About />

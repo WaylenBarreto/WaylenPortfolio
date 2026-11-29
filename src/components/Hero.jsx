@@ -1,11 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import CountUp from './CountUp';
+import ColorBends from './ColorBends';
 import './Hero.css';
 
 const Hero = () => {
     return (
         <section id="home" className="hero-section">
+            <ColorBends color="#e62114" />
             <div className="hero-overlay"></div>
 
             <div className="container hero-container">
@@ -20,8 +23,8 @@ const Hero = () => {
                         PORTFOLIO 2026
                     </div>
                     <div className="hero-badges">
-                        <span className="badge">4x Hackathon Winner</span>
-                        <span className="badge">5x Ideathon Winner</span>
+                        <span className="badge"><CountUp to={5} duration={1.4} />x Hackathon Winner</span>
+                        <span className="badge"><CountUp to={5} duration={1.4} />x Ideathon Winner</span>
                     </div>
                     <h1 className="hero-title">
                         <span className="text-light">WAYLEN</span><br />

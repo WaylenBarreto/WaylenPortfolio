@@ -79,10 +79,10 @@
 }
 
 .text-light {
-    font-weight: 300;
-    color: transparent;
-    -webkit-text-stroke: 1px var(--text-main);
-    opacity: 0.8;
+    font-weight: 900;
+    color: var(--text-main);
+    -webkit-text-stroke: 0;
+    opacity: 1;
 }
 
 .text-bold {
@@ -150,7 +150,7 @@
 .racing-stripe.primary {
     right: 30%;
     width: 150px;
-    background-color: var(--accent-red);
+    background-color: #000000;
     opacity: 0.3;
 }
 
@@ -239,5 +239,86 @@
     .racing-stripe.secondary {
         right: 50%;
         width: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        width: 100%;
+        min-height: calc(100svh - 64px);
+        padding: 6.5rem 0 0;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        width: 100%;
+        padding: 0 1rem;
+        gap: 2rem;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-eyebrow {
+        width: 100%;
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-badges {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .badge {
+        min-width: 210px;
+        text-align: center;
+    }
+
+    .hero-title {
+        width: 100%;
+        font-size: clamp(3.5rem, 16vw, 4.75rem);
+        margin-bottom: 1.25rem;
+        text-align: center;
+    }
+
+    .hero-subtitle {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 1.75rem;
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .hero-actions a {
+        width: 100%;
+    }
+
+    .hero-large-image-wrapper {
+        width: calc(100% + 2rem);
+        max-width: none;
+        height: 320px;
+        margin: 1rem -1rem 0;
+    }
+
+    .hero-large-profile {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    .scroll-indicator {
+        display: none;
     }
 }
