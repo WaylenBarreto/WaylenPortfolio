@@ -91,17 +91,17 @@ const achievementsData = [
 ];
 
 const galleryImages = [
-    "/images/aavishkar_2026.jpg",
-    "/images/techurja_ideathon_2026.jpg",
-    "/images/technix_win.jpg",
-    "/images/odyssey_win.jpg",
-    "/images/bits_hyderabad_win.jpg",
-    "/images/quantexera_win.jpg",
-    "/images/aiem_techurja_win.jpg",
-    "/images/pitching_moment.jpg",
-    "/images/technix_certificates.jpg",
-    "/images/media__1772960551925.jpg",
-    "/images/media__1772960914420.jpg"
+    "/images/aavishkar_2026.webp",
+    "/images/techurja_ideathon_2026.webp",
+    "/images/technix_win.webp",
+    "/images/odyssey_win.webp",
+    "/images/bits_hyderabad_win.webp",
+    "/images/quantexera_win.webp",
+    "/images/aiem_techurja_win.webp",
+    "/images/pitching_moment.webp",
+    "/images/technix_certificates.webp",
+    "/images/media__1772960551925.webp",
+    "/images/media__1772960914420.webp"
 ];
 
 const Achievements = () => {
@@ -147,19 +147,20 @@ const Achievements = () => {
 
     return (
         <section id="achievements" className="achievements-section">
-            <div className="container" ref={ref}>
+            <div className="container">
                 <motion.div
                     className="achievements-header"
+                    ref={ref}
                     initial={{ opacity: 0, y: 50 }}
                     animate={inView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6 }}
                 >
+                    <h2 className="section-title">Podium <span className="text-accent">Finishes</span></h2>
                     <div className="achievement-stats">
                         <span className="stat-item"><CountUp to={5} duration={1.4} />x Hackathon Winner</span>
                         <span className="stat-divider">|</span>
                         <span className="stat-item"><CountUp to={5} duration={1.4} />x Ideathon Winner</span>
                     </div>
-                    <h2 className="section-title">Podium <span className="text-accent">Finishes</span></h2>
                     <p className="section-subtitle">A track record of high-stakes victories in Hackathons, Ideathons, and Pitching competitions.</p>
                 </motion.div>
 
@@ -204,7 +205,7 @@ const Achievements = () => {
                                 className={`gallery-item item-${idx}`}
                                 onClick={() => openLightbox(idx)}
                             >
-                                <img src={src} alt={`Achievement capture ${idx + 1}`} loading="lazy" />
+                                <img src={src} alt={`Achievement capture ${idx + 1}`} loading="lazy" decoding="async" />
                                 <div className="gallery-overlay">
                                     <span className="gallery-zoom-text">View Full Image</span>
                                 </div>

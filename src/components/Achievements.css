@@ -13,6 +13,10 @@
     align-items: center;
 }
 
+.achievements-header .section-title {
+    margin-bottom: 1.5rem;
+}
+
 .achievement-stats {
     display: flex;
     align-items: center;

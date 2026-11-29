@@ -8,19 +8,19 @@ const inspirationsData = [
         name: "Max Verstappen",
         title: "Mentality",
         description: "Unrelenting drive and fierce competitiveness. A champion's mindset focused only on winning and pushing the absolute limits.",
-        image: "/images/max_verstappen_mentality_1772962736595.png"
+        image: "/images/max_verstappen_mentality_1772962736595.webp"
     },
     {
         name: "Cristiano Ronaldo",
         title: "Work Ethic",
         description: "The epitome of discipline and consistency. Proving that elite talent must always be matched with unparalleled hard work.",
-        image: "/images/cristiano_ronaldo_work_ethic_1772962753318.png"
+        image: "/images/cristiano_ronaldo_work_ethic_1772962753318.webp"
     },
     {
         name: "Toto Wolff",
         title: "Leadership",
         description: "Fostering a no-blame culture while setting uncompromising standards. True leadership through accountability and vision.",
-        image: "/images/toto_wolff_leadership_1772962770713.png"
+        image: "/images/toto_wolff_leadership_1772962770713.webp"
     }
 ];
 
@@ -53,7 +53,13 @@ const Inspirations = () => {
                             transition={{ duration: 0.5, delay: index * 0.2 }}
                         >
                             <div className="inspiration-image-wrapper">
-                                <img src={person.image} alt={`${person.name} - ${person.title}`} className="inspiration-image" />
+                                <img
+                                    src={person.image}
+                                    alt={`${person.name} - ${person.title}`}
+                                    className="inspiration-image"
+                                    loading="lazy"
+                                    decoding="async"
+                                />
                                 <div className="inspiration-overlay">
                                     <h3 className="inspiration-title">{person.title}</h3>
                                 </div>

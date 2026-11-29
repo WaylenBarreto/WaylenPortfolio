@@ -54,9 +54,11 @@ const Hero = () => {
                     transition={{ duration: 1, delay: 0.4 }}
                 >
                     <motion.img
-                        src="/images/profile_pic.jpg"
+                        src="/images/profile_pic.webp"
                         alt="Waylen Barreto"
                         className="hero-large-profile"
+                        fetchPriority="high"
+                        decoding="async"
                         whileHover={{ scale: 1.03 }}
                         transition={{ type: "spring", stiffness: 300 }}
                     />

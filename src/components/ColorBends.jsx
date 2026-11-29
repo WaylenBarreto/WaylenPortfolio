@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
 import './ColorBends.css';
 
 const vertexShader = `
@@ -34,51 +33,139 @@ export default function ColorBends({ color = '#e62114', className = '' }) {
 
   useEffect(() => {
     const mount = mountRef.current;
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const geometry = new THREE.PlaneGeometry(2, 2);
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: {
-        uTime: { value: 0 },
-        uResolution: { value: new THREE.Vector2(1, 1) },
-        uColor: { value: new THREE.Color(color) },
-        uColor2: { value: new THREE.Color('#170706') }
-      }
-    });
-    scene.add(new THREE.Mesh(geometry, material));
-    const renderer = new THREE.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'low-power' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.domElement.setAttribute('aria-hidden', 'true');
-    mount.appendChild(renderer.domElement);
+    let disposed = false;
+    let frame = null;
+    let renderer;
+    let geometry;
+    let material;
+    let clock;
+    let resizeObserver;
+    let intersectionObserver;
+    let motionQuery;
+    let isVisible = false;
+    let removeListeners;
+    let idleHandle;
+    let usesIdleCallback = false;
 
-    const resize = () => {
-      const { clientWidth, clientHeight } = mount;
-      renderer.setSize(clientWidth, clientHeight, false);
-      material.uniforms.uResolution.value.set(clientWidth, clientHeight);
+    const stopRendering = () => {
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
     };
-    resize();
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(mount);
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const clock = new THREE.Clock();
-    let frame;
-    const render = () => {
-      if (!motionQuery.matches) material.uniforms.uTime.value += clock.getDelta();
-      else clock.getDelta();
-      renderer.render(scene, camera);
-      frame = requestAnimationFrame(render);
+
+    const initialize = async () => {
+      const {
+        Scene,
+        OrthographicCamera,
+        PlaneGeometry,
+        ShaderMaterial,
+        Vector2,
+        Color,
+        Mesh,
+        WebGLRenderer,
+        Clock
+      } = await import('three');
+      if (disposed) return;
+
+      const scene = new Scene();
+      const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      geometry = new PlaneGeometry(2, 2);
+      material = new ShaderMaterial({
+        vertexShader,
+        fragmentShader,
+        uniforms: {
+          uTime: { value: 0 },
+          uResolution: { value: new Vector2(1, 1) },
+          uColor: { value: new Color(color) },
+          uColor2: { value: new Color('#170706') }
+        }
+      });
+      scene.add(new Mesh(geometry, material));
+      renderer = new WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'low-power' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.domElement.setAttribute('aria-hidden', 'true');
+      mount.appendChild(renderer.domElement);
+
+      const resize = () => {
+        const { clientWidth, clientHeight } = mount;
+        renderer.setSize(clientWidth, clientHeight, false);
+        material.uniforms.uResolution.value.set(clientWidth, clientHeight);
+      };
+      resize();
+      resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(mount);
+      motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      clock = new Clock();
+
+      const render = () => {
+        frame = null;
+        if (disposed || !isVisible || document.hidden) return;
+        material.uniforms.uTime.value += clock.getDelta();
+        renderer.render(scene, camera);
+        if (!motionQuery.matches) frame = requestAnimationFrame(render);
+      };
+      const startRendering = () => {
+        if (!disposed && isVisible && !document.hidden && frame === null) {
+          clock.getDelta();
+          frame = requestAnimationFrame(render);
+        }
+      };
+      const updateVisibility = ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startRendering();
+        else stopRendering();
+      };
+      const updateMotionPreference = () => {
+        if (motionQuery.matches) {
+          stopRendering();
+          if (isVisible && !document.hidden) {
+            renderer.render(scene, camera);
+          }
+        } else {
+          startRendering();
+        }
+      };
+      const updateDocumentVisibility = () => {
+        if (document.hidden) stopRendering();
+        else startRendering();
+      };
+
+      removeListeners = () => {
+        motionQuery.removeEventListener('change', updateMotionPreference);
+        document.removeEventListener('visibilitychange', updateDocumentVisibility);
+      };
+      intersectionObserver = new IntersectionObserver(updateVisibility);
+      intersectionObserver.observe(mount);
+      motionQuery.addEventListener('change', updateMotionPreference);
+      document.addEventListener('visibilitychange', updateDocumentVisibility);
     };
-    frame = requestAnimationFrame(render);
+
+    const initializeWithErrorHandling = () => initialize().catch((error) => {
+      console.error('Unable to initialize ColorBends background', error);
+    });
+
+    if (typeof window.requestIdleCallback === 'function') {
+      usesIdleCallback = true;
+      idleHandle = window.requestIdleCallback(initializeWithErrorHandling, { timeout: 1500 });
+    } else {
+      idleHandle = window.setTimeout(initializeWithErrorHandling, 0);
+    }
 
     return () => {
-      cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      disposed = true;
+      if (idleHandle !== undefined) {
+        if (usesIdleCallback) window.cancelIdleCallback(idleHandle);
+        else window.clearTimeout(idleHandle);
+      }
+      stopRendering();
+      removeListeners?.();
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      geometry?.dispose();
+      material?.dispose();
+      renderer?.dispose();
+      renderer?.domElement.remove();
     };
   }, [color]);
 
